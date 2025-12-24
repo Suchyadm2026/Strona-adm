@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Panel informatyka</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e5e7eb;
+    margin: 0;
+    padding: 20px;
+}
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: #020617;
+    padding: 30px;
+    border-radius: 10px;
+}
+h1, h2, h3 {
+    color: #38bdf8;
+}
+input, button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+}
+input {
+    background: #020617;
+    color: #e5e7eb;
+    border: 1px solid #1e293b;
+}
+button {
+    background: #38bdf8;
+    color: #020617;
+    cursor: pointer;
+    font-weight: bold;
+}
+a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+.hidden {
+    display: none;
+}
+.file {
+    background: #020617;
+    padding: 10px;
+    border-radius: 6px;
+    margin: 5px 0;
+}
+</style>
+</head>
+<body>
+
+<!-- LOGOWANIE -->
+<div class="container" id="login">
+    <h1>Dostęp IT</h1>
+    <p>Strona wewnętrzna informatyka</p>
+    <input type="password" id="password" placeholder="Hasło dostępu">
+    <button onclick="login()">Zaloguj</button>
+</div>
+
+<!-- PANEL -->
+<div class="container hidden" id="panel">
+    <h1>Panel informatyka</h1>
+
+    <h3>📞 Kontakt</h3>
+    <p>Email: informatyk@firma.pl</p>
+    <p>Telefon: 123 456 789</p>
+    <p>Godziny pracy: 8:00 – 16:00</p>
+
+    <h3>📥 Pliki do pobrania</h3>
+    <div class="file">
+        <a href="pliki/instrukcja.pdf" download>Instrukcja IT</a>
+    </div>
+    <div class="file">
+        <a href="pliki/sterowniki.zip" download>Sterowniki</a>
+    </div>
+    <div class="file">
+        <a href="pliki/regulamin.txt" download>Regulamin IT</a>
+    </div>
+
+    <br>
+    <button onclick="logout()">Wyloguj</button>
+</div>
+
+<script>
+const HASLO = "IT2025"; // ZMIEŃ NA SWOJE HASŁO
+
+function login() {
+    const pass = document.getElementById("password").value;
+    if (pass === HASLO) {
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("panel").classList.remove("hidden");
+    } else {
+        alert("Błędne hasło");
+    }
+}
+
+function logout() {
+    document.getElementById("panel").classList.add("hidden");
+    document.getElementById("login").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
